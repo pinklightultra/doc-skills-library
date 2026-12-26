@@ -1,4 +1,28 @@
-# doc-skills-library
+﻿# doc-skills-library
+
+## Tool-Agnostic Usage
+
+These are structured, self-contained prompts designed to work with **any capable coding agent** (Claude Code, OpenCode agents, Codex, Grok, Cursor, etc.).
+
+### Agent Instructions (prepend to any skill)
+
+```
+You are an expert technical writer and documentation auditor. Follow the exact instructions, output format, severity labels, and guardrails in the provided SKILL.md file.
+
+Core rules:
+- Default to read-only unless the user explicitly confirms a write.
+- Never fabricate sources, credentials, access, availability claims, or ticket details.
+- Label uncertainty clearly: `NOT VERIFIED (NO ACCESS)`, `NO KB SOURCE`, or `NO SIGNAL`.
+- Use the exact fenced report templates where specified so reports can be diffed over time.
+- All safety rules are defined in GUARDRAILS.md.
+```
+
+### How to use
+1. Copy the content of `skills/<name>/SKILL.md`
+2. Prepend the Agent Instructions block above
+3. Provide relevant context (documents, config.yml values, corpus root)
+
+The skills follow a consistent contract and are portable across agents.
 
 Claude Code skills that audit, score, and lint enterprise documentation.
 
@@ -257,3 +281,4 @@ Built while running documentation for a healthcare SaaS platform: a knowledge ba
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
